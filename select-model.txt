@@ -1,0 +1,42 @@
+      $posts = Post::with('images')->get(); // استدعاء كل البوستات مع كل الصور الخاص للبوست الواحد
+
+            @foreach ($posts as $post)
+                        <img src="{{ asset($post->images->first()->path) }}" />
+                              <a href="">{{$post->title}}</a>
+            @endforeach
+-----------------------------------------------------------------
+
+      $posts = Post::with('images')->paginate(9); //استدعاء 9 بوستات مع كل الصور الخاص للبوست الواحد
+
+            {{$posts->links()}} // لانشاء لنكات البجنيت
+
+لتعريف ملفات pootstrap 
+
+app->providers->AppServiceProvider
+
+1- use Illuminate\Pagination\Paginator;
+2- public function boot(): void
+    {
+        Paginator::useBootstrap();
+    }
+
+-----------------------------------------------------------------
+
+      $posts = Post::with('images')->paginate(9); //استدعاء 9 بوستات مع كل الصور الخاص للبوست الواحد
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

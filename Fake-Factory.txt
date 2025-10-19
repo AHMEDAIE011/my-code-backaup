@@ -1,0 +1,123 @@
+
+            'name' => fake()->name(), 
+            'email' => fake()->unique()->safeEmail(),
+            'username' => fake()->userName(),
+            'image' => fake()->imageUrl(),
+            'status' => fake()->randomElement([1,0]),
+            'country' => fake()->country(),
+            'city' => fake()->city(),
+            'street' => fake()->streetAddress(),
+            'phone' => fake()->phoneNumber(),
+            'password' => bcrypt('password'),
+
+            "title"=> fake()->sentence(3), 3 كلمات 
+            "desc"=> fake()->paragraph(5), 5 جمل
+            'status' => fake()->rand(0,1),
+            "comment_able" =>fake()->rand(0,1),
+
+
+            "user_id" => User::inRandomOrder()->first()->id, استدعاء id من الuser
+            "Post" => Post::inRandomOrder()->first()->id,  استدعاء id من الpost
+
+
+
+
+ $date = fake()->date("Y-m-d h:m:s");
+            "created_at" => $date,
+            "updated_at" => $date,
+
+
+1. بيانات شخصية
+fake()->name(); // اسم كامل عشوائي
+fake()->firstName(); // الاسم الأول فقط
+fake()->lastName(); // اسم العائلة فقط
+fake()->title(); // لقب مثل Mr. أو Dr.
+fake()->suffix(); // لاحقة مثل Jr. أو Sr.
+fake()->username(); // اسم مستخدم
+fake()->password(); // كلمة مرور عشوائية
+fake()->email(); // بريد إلكتروني عشوائي
+fake()->safeEmail(); // بريد إلكتروني أكثر واقعية
+fake()->freeEmail(); // بريد إلكتروني من Gmail, Yahoo, Hotmail...
+fake()->company(); // اسم شركة عشوائي
+fake()->jobTitle(); // مسمى وظيفي عشوائي
+
+2. العناوين والمواقع
+fake()->address(); // عنوان كامل
+fake()->streetAddress(); // اسم الشارع ورقم المنزل
+fake()->city(); // مدينة عشوائية
+fake()->state(); // ولاية أو محافظة
+fake()->country(); // دولة عشوائية
+fake()->postcode(); // الرمز البريدي
+fake()->latitude(); // خط العرض
+fake()->longitude(); // خط الطول
+
+3. الهواتف والأرقام
+fake()->phoneNumber(); // رقم هاتف عشوائي
+fake()->e164PhoneNumber(); // رقم هاتف بصيغة E.164
+fake()->randomDigit(); // رقم عشوائي من 0 إلى 9
+fake()->randomNumber(); // رقم عشوائي
+fake()->randomFloat(2, 10, 100); // رقم عشري بين 10 و 100
+fake()->numberBetween(1000, 9999); // رقم بين حدين
+fake()->biasedNumberBetween(1, 100); // رقم مع تحيز لنطاق معين
+
+
+4. النصوص والجمل
+fake()->word(); // كلمة عشوائية
+fake()->words(3, true); // 3 كلمات عشوائية
+fake()->sentence(); // جملة عشوائية
+fake()->sentences(3, true); // 3 جمل عشوائية
+fake()->paragraph(); // فقرة نصية عشوائية
+fake()->paragraphs(2, true); // فقرتان نصيتان
+fake()->text(200); // نص بطول 200 حرف
+
+
+5. التواريخ والأوقات
+fake()->date(); // تاريخ عشوائي بصيغة Y-m-d
+fake()->dateTime(); // تاريخ ووقت عشوائي
+fake()->dateTimeThisYear(); // تاريخ من هذا العام
+fake()->dateTimeBetween('-1 years', 'now'); // تاريخ بين فترة معينة
+fake()->time(); // وقت عشوائي
+fake()->dayOfWeek(); // اسم يوم عشوائي
+fake()->monthName(); // اسم شهر عشوائي
+
+6. الإنترنت وتقنية المعلومات
+fake()->domainName(); // اسم نطاق عشوائي
+fake()->domainWord(); // كلمة تستخدم في النطاق
+fake()->url(); // رابط URL عشوائي
+fake()->ipv4(); // عنوان IPv4
+fake()->ipv6(); // عنوان IPv6
+fake()->macAddress(); // عنوان MAC
+fake()->userAgent(); // متصفح عشوائي
+
+7. بطاقات الائتمان والمعلومات المالية
+
+fake()->creditCardType(); // نوع بطاقة الائتمان
+fake()->creditCardNumber(); // رقم بطاقة ائتمان عشوائي
+fake()->creditCardExpirationDate(); // تاريخ انتهاء الصلاحية
+fake()->iban(); // رقم حساب مصرفي دولي
+fake()->swiftBicNumber(); // رمز SWIFT/BIC
+
+
+8. البيانات العشوائية المتنوعة
+fake()->boolean(); // قيمة منطقية true أو false
+fake()->hexColor(); // لون عشوائي بالهيكس
+fake()->rgbColor(); // لون بصيغة RGB
+fake()->emoji(); // رمز تعبيري عشوائي
+fake()->locale(); // لغة عشوائية مثل 'en_US'
+fake()->uuid(); // معرف فريد UUID
+fake()->shuffleArray([1, 2, 3]); // إعادة ترتيب عناصر مصفوفة عشوائيًا
+fake()->randomElement(['apple', 'banana', 'cherry']); // عنصر عشوائي من مصفوفة
+
+
+9. إنشاء بيانات حسب احتياجاتك
+fake()->regexify('[A-Z]{5}[0-9]{3}'); // إنشاء بيانات بناءً على تعبير منتظم
+fake()->bothify('??-##'); // توليد بيانات عشوائية بخلط الحروف والأرقام
+fake()->numerify('###-###-####'); // توليد رقم بنمط معين
+fake()->lexify('?????'); // توليد حروف عشوائية بنمط معين
+
+
+
+
+
+
+

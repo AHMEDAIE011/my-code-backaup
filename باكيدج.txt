@@ -1,0 +1,81 @@
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+---------------------------------------
+لانشاء سلج للموقع slug باكيت ال
+---------------------------------------
+1- https://github.com/cviebrock/eloquent-sluggable
+
+2- composer require cviebrock/eloquent-sluggable
+
+3- php artisan vendor:publish --provider="Cviebrock\EloquentSluggable\ServiceProvider"
+
+4-
+ class Post extends Model
+{
+    use Sluggable;
+   
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'title'
+            ]
+        ];
+    }
+
+}
+
+---------------------------------------------------------------------------
+cache 
+---------------------------------------------------------------------------
+
+1- تصطيب الApp من الموقع 
+2-.env -> CACHE_DRIVER=redis
+3- استخدم ميزود الcache 
+
+-------
+use Illuminate\Support\Facades\Cache;
+
+Cache::has("read_more_posts")
+----------
+Cache::remember('read_more_posts',3600, function () use ($read_more_posts){
+                return $read_more_posts;
+            });
+--------
+Cache::get('read_more_posts');
+-------
+Cache::forget("read_more_posts");
+
+
+---------------------------------------------------------------------------
+laravel flasher 
+---------------------------------------------------------------------------
+
+1- خش موقع php-flasher.io واتبع الخطواط
+2- Session::flash();
+
+
+---------------------------------------------------------------------------
+mail server 
+---------------------------------------------------------------------------
+1- use mailtrap.io => use laravel 
+2- update .env 
+3- in terminal create this -> php artisan make:mail Frontend/NewssubscriberMail --markdown=emails.new-subscriberMail
+4- in controller use this -> Mail::to($request->email)->send(new NewssubscriberMail())
+
+
+---------------------------------------------------------------------------
+laravel ui 
+---------------------------------------------------------------------------
+1- composer require laravel/ui
+2- php artisan ui bootstrap --auth
+3- npm install
+4- npm run dev
+
+
+---------------------------------------------------------------------------
+laravel flasher 
+---------------------------------------------------------------------------
+
+
+
+

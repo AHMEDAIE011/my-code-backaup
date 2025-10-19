@@ -1,0 +1,249 @@
+
+
+################### relations###############
+
+-_-OneToOne => User || phone
+-------------------------------------------------------------
+-in table User =                                             -
+public function phone()                                      -
+    {                                                        -
+    return this-> hasOne('related:ينتمي الي ','foreignKey:الاجنبي الخاص بالجدول');
+        return $this->hasOne('App\Models\Phone','user_id');  -
+    }                                                        -
+-------------------------------------------------------------
+-in table phone =                                            -
+  public function user()                                     -
+    {                                                        - 
+        return this-> belongsTo('related:ينتمي الي ','foreignKey:الاجنبي الخاص بالجدول');
+        return $this->belongsTo('App\Models\User','user_id');-
+    }                                                        -
+-------------------------------------------------------------
+
+--طرق الاستعلام-- 
+ $user = User::find(1);                   - 1= id استعلام عن يوزر ال 
+$user = User::where('id',1)->first();     - 1= id استعلام عن يوزر ال 
+ return $user->name;                     - 1= id استعلام عن الاسم الخاص باليوزر ال 
+ return $user->phone;                     - 1= id استعلام عن الفون الخاص باليوزر ال 
+ return $user->phone->number;             - 1= id استعلام عن حقل الرقم  الخاص بالفون الخاص باليوزر ال 
+
+----------------------------------------------------------------------------
+ $user = User::with('phone')-> find(1); - 1= id استعلام عن يوزر مع الفون الخاص بال 
+
+$user = User::with(['phone'=>function($q){
+          $q->select('phone', 'user_id');
+        }])-> find(1);                  - 1= id استعلام عن يوزر مع الفون الخاص بال 
+----------------------------------------------------------------------------
+
+
+
+
+-------------------//make some attribute visible//--------------------------
+ $user = User::find(1); 
+  $user->phone->makeVisible(['user_id']);       هذه الميزود تجعل الحقول المختفيه تظهر 
+  $user->phone->makeHidden(['code']);           هذه الميزود تجعل الحقول الظاهره تختفي 
+
+
+
+
+
+
+//----------------------//whereHas & whereDoesntHave //--------------------
+
+ User::whereHas('phone')->get();          استعلام عن كل اليوزر الذين لديهم الفون الخاص بهم  
+ User::whereDoesntHave('phone')->get();        استعلام عن كل اليوزر الذين ليس لديهم فون   
+-----------
+
+ User::whereHas('phone', function ($q){
+            $q->where('code',02);
+        })->get();          <->              استعلام عن كل اليوزر الذين لديهم الفون الخاص بهم بشرط ان يكونوا داخل مصر 
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+################### relations###############
+
+-_-(One -> Many) => Hospital || doctors 
+------------------------------------------------------------------------------------------
+-in table Hospital =                                                                      -
+public function doctor(){                                                                 - 
+                                                                                          -
+return $this-> hasMany('related:ينتمي الي ','foreignKey:الاجنبي الخاص بالجدول','parentKey: المفتاح الاساسي الخاص بالمستشفي');-
+     return  $this->hasMany('App\Models\Relations\Doctor','hospital_id','id');            -
+    }                                                                                     -                 
+------------------------------------------------------------------------------------------       
+-in table doctors =                                                                       -
+public function hospital(){                                                               -
+                                                                                          -
+return $this-> belongsTo('related:ينتمي الي ','foreignKey:الاجنبي الخاص بالجدول','parentKey: المفتاح الاساسي');-
+       return $this->belongsTo('App\Models\Relations\Hospital','hospital_id','id');       -
+    }                                                                                     -
+------------------------------------------------------------------------------------------ 
+
+       #########################################################
+        // get all hospitals  // استدعاء جميع المستشفيات
+
+            //    $hospital = Hospital::get();
+            //     return $hospital ;
+
+       #########################################################
+        // get all hospitals  // استدعاء من جميع المستشفيات حقول معينه 
+
+            //     $hospital = Hospital::select('id','name','address')->get();
+            //     return $hospital ;
+
+        #########################################################
+        // get all hospitals and doctors  // استدعاء جميع المستشفيات مع جميع الدكاتره
+
+            //    $hospital = Hospital::with('doctor')->get();
+            //     return $hospital;
+
+        #########################################################
+        // get all hospitals and doctors  // استدعاء جميع المستشفيات مع جميع الدكاتره الذكور فقط
+
+            //    $hospital = Hospital::with('doctor')->whereHas('doctor', function ($q){
+                     $q->where('gender',1);
+                  })->get();                ->    ترجع كل المستشفيات اللي فيها الدكاتره ذكور فقط
+
+            //     return $hospital;
+
+        #########################################################
+        // get all doctor in hospital number (1)  // استدعاء جميع الدكاتره الذين في المستشفي رقم 1
+
+            //    $hospital = Hospital::find(1);
+            //    return $hospital->doctor ;
+
+       #########################################################
+	// get all doctor in hospital number (1)  // استدعاء جميع  اسامي الدكاتره الذين في المستشفي رقم 1
+
+            //     $hospital = Hospital::find(1);
+            //     $doctors = $hospital -> doctor;
+            //    foreach ($doctors as $doctor){
+            //         echo   $doctor ->name.'<br>';  #  ترجع اسم الدكاتره الشغالين فالمستشفي رقم واحد
+            //     }
+
+	#########################################################
+	//  ترجع اسم المستشفي الخاصه بالدكتور رقم اثنين ولا تحتاج ل فوريتش للبحث لان كل دكتور يعمل في مستشفي واحده
+ 
+	    //	$doctor =  Doctor::find(2);
+            //	return $doctor->hospital ->name;   #  ترجع اسم المستشفي الخاصه بالدكتور رقم اثنين
+
+
+        #########################################################
+        // get all hospitals with doctors // استدعاء جميع المستشفيات اللتي لديهم دكاتره
+
+                // $hospital =  Hospital::whereHas('doctor')->get();
+                //  return $hospital ;
+
+        #########################################################
+        // get name hospital num 1 // استدعاء اسم المستشفي رقم 1
+
+            //    $hospital = Hospital::find(1);
+            //     return $hospital->name ;
+  
+
+
+        #########################################################
+	
+
+################### relations###############
+
+-_- (Many-> Many) => services || doctors ||  جدول الوسيط -> (doctors_services)
+--------------------------------------------------------------------------------------------------------------
+-in table services =                                                                                          -
+    public function doctors(){                                                                                    -
+                                                                                                              -
+return Service-> belongsToMany('related:ينتمي الي ','table:الجدول الوسيط','foreignPivoKey:الاجنبي الخاص بالجدول','('relatedPivoKey:الاجنبي الخاص بالجدول الاخر','parentKey:المفتاح الاساسي','relatedtKey:المفتاح الاساسي للجدول الاخر');-
+return $this-> belongsToMany('App\Models\Doctor','doctor_service',       'service_id'              ,          'doctor_id'                 ,            'id'      ,            'id'                );-
+    }                                                                                                          - 
+                                                                                                              -                 
+--------------------------------------------------------------------------------------------------------------       
+-in table doctors =                                                                                           -
+     public function services(){                                                                              -
+                                                                                                              -
+      return  $this-> belongsToMany('App\Models\Service','doctor_service','doctor_id','service_id','id','id');-
+    }                                                                                                         -
+--------------------------------------------------------------------------------------------------------------
+    $doctors = Doctor::find(1);
+
+$doctors->services()->attach($request->serviceIds); # تخزين القيم الموجوده واللي تم اختيارها #
+$doctors->services()->sync($request->serviceIds);  #  ابديت للبيانات الموجوده (يمسح الموجوده ويخزن اللي تم اختياره)
+$doctors->services()->syncWithoutDetaching($request->serviceIds); // ابديت للبيانات الموجوده (لا يقوم بتخزين البيانات الموجوده ولكن يخزن اللي تم اختيارها )
+
+
+
+
+################### relations###############
+
+-_- (has One Through) => paients مريض || doctors ||  جدول الوسيط -> (medicalprofile ملف طبي)
+
+*************************** لكل مريض ملف خاص بيه |  ولكل ملف دكتور مسئول عنه 
+--------------------------------------------------------------------------------------------------------------
+ paients       medicalprofile        doctors 
+
+ id             id                     id
+ name		pdf		      name	
+		paient_id	      medicalprofile_id  
+--------------------------------------------------------------------------------------------------------------
+
+-in table paients =                                                                                          -
+    public function doctor (){
+	return 
+        $this->hasOneThrough(  'الجدول الثالث' a        , 'الجدول الوسيط' a          , a'اجنبي الوسيط,   a'اجنبي الثالث  );
+        $this->hasOneThrough('App\Models\Doctor', 'App\Models\medicalprofile','paient_id','medicalprofile_id');
+    
+    }
+--------------------------------
+
+--طرق الاستعلام-- 
+  $paients = Paients::find(1);   - 1= id استعلام عن مريض ال
+  return $paients->doctor;        - 1= id استعلام عن بيانات الدكتور اللي متسجل في الملف اللي مرتبط بالمريض ال
+
+
+
+
+
+################### relations###############
+
+-_- (has many Through) => paients مريض || doctors ||  جدول الوسيط -> (medicalprofile ملف طبي)
+
+*************************** لكل دوله واحده مجموعه من المستشفيات الخاص بيها |  ولكل مستشفي دكاتره شغالين فيها 
+--------------------------------------------------------------------------------------------------------------
+ countries      hospitals             doctors 
+
+ id             id                     id
+ name		name		      name	
+		country_id	      hospital_id  
+--------------------------------------------------------------------------------------------------------------
+
+-in table country =                                                                                          -
+    public function doctors (){
+	return 
+        
+        $this->hasManyThrough(  'الجدول الثالث' a        , 'الجدول الوسيط' a    , a'اجنبي الوسيط,  a'اجنبي الثالث  );
+        $this->hasManyThrough('App\Models\Doctor', 'App\Models\hospital','country_id','hospital_id');
+    
+    }
+--------------------------------
+
+--طرق الاستعلام-- 
+  $country = Country::find(1);   - 1= id استعلام عن الدوله ال
+  return $country->doctors;        - 1= id استعلام عن بيانات كل الدكاتره اللي متسجلين في كل المستشفيات اللي داخل الدوله ال
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

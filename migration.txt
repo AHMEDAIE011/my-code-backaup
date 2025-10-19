@@ -1,0 +1,49 @@
+  
+  ⇂ migrate  
+  ⇂ migrate:fresh     
+  ⇂ migrate:install   
+  ⇂ migrate:refresh   
+  ⇂ migrate:reset     
+  ⇂ migrate:rollback  
+  ⇂ migrate:status  
+*************************************************************
+
+  migrate:install => Create the migration repository || يقوم بزرع جدول ال ميجريشن 
+
+  php artisan migrate  -> لتنزيل كل ال جريشن ف الداتابيز
+
+  migrate:status => Show the status of each migration || استعلام عن حاله الجداول اللي تم زرعها ف قاعده البيانات
+
+  migrate:rollback => Rollback the last database migration || مسح اخر جداول تم انشائها ف زمن واحد
+
+  migrate:fresh => Drop all tables and re-run all migrations || يقوم بعمليه تنظيف كامل لقاعده البيانات حيث يقوم بي(مسح جميع الجداول ثم _ زرع جدول ال ميجريشن ثم _ زرع باقي الجداول الموجوده)
+
+  migrate:reset => Rollback all database migrations || تقوم بمسح كل الجداول من قاعده البيانات 
+
+  migrate:refresh => Reset and re-run all migrations || تقوم بمسح كل الجداول من قاعده البيانات ثم اعاده زرعها ف القاعده
+
+*************************************************************
+
+  ⇂ make:migration 
+
+ php artisan make:migration TableName => تقوم بانشاء جدول فارغ 
+ php artisan make:migration create_services _table => تقوم بانشاء جدول يحتوي علي البيانات الاساسيه لكل جدول
+
+
+ php artisan make:factory ImageFactory 
+ php artisan make:seeder PostSeeder 
+
+*************************************************************
+
+ $table->id(); => تعطي مفتاح اساسي لجدول بشكل مباشر
+
+ $table->timestamps(); || (created_at , updated_at) تقوم بانشاء حقلين هما  
+
+  $table->string('name',100); || create colum name varchar = 100
+
+  $table->text('description'); || create colum description < 255
+
+  $table->longtext('description'); || create colum description = يحتوي علي اكبر عدد من البيانات من الباقي
+
+
+

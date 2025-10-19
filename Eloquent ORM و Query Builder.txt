@@ -1,0 +1,109 @@
+1- جلب البيانات الأساسية
+
+Post::all(); // جلب كل السجلات
+Post::get(); // جلب كل السجلات (مثل all لكن يدعم التصفية)
+Post::first(); // جلب أول سجل
+Post::latest()->first(); // جلب آخر سجل بناءً على created_at
+Post::find(1); // جلب سجل معين بالـ id
+Post::where('status', 'published')->first(); // جلب أول سجل يطابق الشرط
+
+
+
+
+2- تصفية البيانات (where, orWhere, whereIn, etc.)
+Post::where('status', 'published')->get(); // جلب المنشورات المنشورة
+Post::where('views', '>', 100)->get(); // جلب المنشورات التي عدد مشاهداتها أكبر من 100
+Post::where('status', 'published')->orWhere('featured', true)->get(); // OR
+Post::whereIn('id', [1, 2, 3])->get(); // جلب السجلات التي تحتوي على ID معين
+Post::whereNotIn('id', [1, 2, 3])->get(); // جلب السجلات التي لا تحتوي على ID معين
+Post::whereBetween('views', [100, 500])->get(); // جلب المنشورات التي عدد مشاهداتها بين 100 و 500
+Post::whereNotBetween('views', [100, 500])->get(); // جلب المنشورات خارج هذا النطاق
+Post::whereNull('published_at')->get(); // جلب المنشورات غير المنشورة
+Post::whereNotNull('published_at')->get(); // جلب المنشورات المنشورة
+Post::whereDate('created_at', '2024-03-04')->get(); // جلب المنشورات بتاريخ معين
+
+
+
+
+
+3- جلب البيانات مع العلاقات (Eager Loading)
+Post::with('images')->get(); // جلب المنشورات مع الصور المرتبطة
+Post::with(['user', 'comments'])->get(); // جلب المنشورات مع المستخدم والتعليقات
+Post::withCount('comments')->get(); // جلب المنشورات مع عدد التعليقات لكل منشور
+Post::with(['comments' => function ($query) {
+    $query->where('approved', true);
+}])->get(); // جلب المنشورات مع التعليقات التي تم الموافقة عليها فقط
+
+
+
+4-الترتيب والحدود (Sorting & Limit)
+
+Post::orderBy('created_at', 'desc')->get(); // ترتيب تنازلي
+Post::orderBy('views', 'asc')->get(); // ترتيب تصاعدي
+Post::latest()->get(); // ترتيب تنازلي حسب created_at
+Post::oldest()->get(); // ترتيب تصاعدي حسب created_at
+Post::limit(10)->get(); // جلب 10 سجلات فقط
+Post::take(5)->get(); // جلب 5 سجلات (نفس limit)
+
+
+5- البحث بالكلمات المفتاحية (Like, Full-Text Search)
+
+Post::where('title', 'like', '%Laravel%')->get(); // جلب المنشورات التي تحتوي على "Laravel"
+Post::whereFullText('body', 'Laravel')->get(); // بحث نصي كامل
+
+
+
+
+6- التصفح والتقسيم (Pagination & Chunking)
+Post::paginate(10); // تقسيم النتائج إلى صفحات، 10 في كل صفحة
+Post::simplePaginate(10); // تقسيم بدون حساب عدد الصفحات الكلي
+Post::chunk(100, function ($posts) {
+    foreach ($posts as $post) {
+        // التعامل مع كل مجموعة من 100 سجل
+    }
+});
+
+7- دمج القيم المجمعة (Aggregates)
+
+Post::count(); // عدد المنشورات
+Post::where('status', 'published')->count(); // عدد المنشورات المنشورة
+Post::max('views'); // أعلى عدد مشاهدات
+Post::min('views'); // أقل عدد مشاهدات
+Post::avg('views'); // متوسط عدد المشاهدات
+Post::sum('views'); // مجموع عدد المشاهدات
+
+
+8- جلب البيانات بطريقة عشوائية
+
+Post::inRandomOrder()->first(); // جلب سجل عشوائي واحد
+Post::inRandomOrder()->limit(5)->get(); // جلب 5 سجلات عشوائية
+
+
+9. التحقق من وجود بيانات
+
+Post::where('status', 'published')->exists(); // التحقق من وجود منشورات منشورة
+Post::where('status', 'archived')->doesntExist(); // التحقق من عدم وجود منشورات مؤرشفة
+
+
+
+10. تحديث البيانات
+
+Post::where('id', 1)->update(['status' => 'published']); // تحديث منشور واحد
+Post::where('views', '<', 50)->update(['status' => 'low views']); // تحديث عدة منشورات
+
+
+
+11. حذف البيانات
+
+Post::where('views', '<', 10)->delete(); // حذف المنشورات التي عدد مشاهداتها أقل من 10
+Post::destroy(1); // حذف منشور معين بالـ id
+Post::destroy([1, 2, 3]); // حذف عدة منشورات دفعة واحدة
+Post::truncate(); // حذف كل البيانات في الجدول وإعادة الترقيم التلقائي إلى 1
+
+
+12. أوامر أخرى متقدمة
+
+Post::select('title', 'views')->get(); // جلب أعمدة معينة فقط
+Post::distinct()->get(['category']); // جلب القيم المميزة فقط
+Post::groupBy('category')->get(); // تجميع البيانات حسب التصنيف
+Post::having('views', '>', 100)->get(); // جلب النتائج التي تحقق شرط معين بعد التجميع

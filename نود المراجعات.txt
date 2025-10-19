@@ -1,0 +1,56 @@
+ajax  ->  لما اشحن 
+مراجعه الكورس  
+ mvc اشوف فيديو الخاص بملف ال      
+الرسايل الخاصه بال success , Arror 
+
+متجر متعدد التجار يستخدم مكتبه تينانسي بتعمل ملتي دومين + متعدد اللغات + طريقه الدفع 
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+الفرق بين 
+ include & include_once || reduire & reduire_once  || isset & empty ||session &token || var_dump & print_r
+
+
+
+معني 
+-str_contains() || expade() || strtolower() || isCallable || call_user_func_array || php_array_function   
+
+
+
+عاوز افهم
+-من المخزن لما بتعمل ابديت delete الصوره
+-delete من المخزن لما بتعمل delete الصوره
+ازاي اعمل باجينيجن للداتا الجايه
+
+
+
+
+
+------------------------------------
+templet website
+
+https://www.tooplate.com/
+https://colorlib.com/wp/themes/
+ 
+
+
+----------------------------------------
+Domins
+
+1- http://cpanel.eb2a.com/
+
+1-1 
+user=  eb2a_35674039
+pass=  ahmedaie01120423854
+
+
+1-2-  
+user=  eb2a_35674054
+pass=  ahmedaie01120423854
